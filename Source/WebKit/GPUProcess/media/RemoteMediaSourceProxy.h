@@ -68,7 +68,7 @@ public:
     Ref<WebCore::MediaPromise> seekToTime(const MediaTime&) final;
 
 #if !RELEASE_LOG_DISABLED
-    void setLogIdentifier(const void*) final;
+    void setLogIdentifier(uint64_t) final;
 #endif
 
     void failedToCreateRenderer(RendererType) final;

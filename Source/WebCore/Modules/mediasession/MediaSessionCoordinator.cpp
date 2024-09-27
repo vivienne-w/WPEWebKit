@@ -48,10 +48,10 @@ static const Seconds CommandTimeTolerance = 50_ms;
 
 namespace WebCore {
 
-static const void* nextCoordinatorLogIdentifier()
+static uint64_t nextCoordinatorLogIdentifier()
 {
     static uint64_t logIdentifier = cryptographicallyRandomNumber<uint32_t>();
-    return reinterpret_cast<const void*>(++logIdentifier);
+    return ++logIdentifier;
 }
 
 Ref<MediaSessionCoordinator> MediaSessionCoordinator::create(ScriptExecutionContext* context)
