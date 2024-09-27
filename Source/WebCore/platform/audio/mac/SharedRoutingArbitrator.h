@@ -49,11 +49,11 @@ class WEBCORE_EXPORT SharedRoutingArbitratorToken : public CanMakeWeakPtr<Shared
     WTF_MAKE_FAST_ALLOCATED;
 public:
     static UniqueRef<SharedRoutingArbitratorToken> create();
-    const void* logIdentifier() const;
+    uint64_t logIdentifier() const;
 private:
     friend UniqueRef<SharedRoutingArbitratorToken> WTF::makeUniqueRefWithoutFastMallocCheck<SharedRoutingArbitratorToken>();
     SharedRoutingArbitratorToken() = default;
-    mutable const void* m_logIdentifier;
+    mutable uint64_t m_logIdentifier { 0 };
 };
 
 class WEBCORE_EXPORT SharedRoutingArbitrator {

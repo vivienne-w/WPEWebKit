@@ -45,7 +45,7 @@ OBJC_CLASS AVPlayerLayer;
 namespace WebCore {
 
 #if !RELEASE_LOG_DISABLED
-VideoLayerManagerObjC::VideoLayerManagerObjC(const Logger& logger, const void* logIdentifier)
+VideoLayerManagerObjC::VideoLayerManagerObjC(const Logger& logger, uint64_t logIdentifier)
     : m_logger(logger)
     , m_logIdentifier(logIdentifier)
 {
