@@ -38,8 +38,8 @@
 
 #if ENABLE(MEDIA_SOURCE) && USE(GSTREAMER)
 
-GST_DEBUG_CATEGORY_EXTERN(webkit_mse_debug);
-#define GST_CAT_DEFAULT webkit_mse_debug
+GST_DEBUG_CATEGORY_STATIC(webkit_mse_track_debug);
+#define GST_CAT_DEFAULT webkit_mse_track_debug
 
 namespace WebCore {
 
@@ -51,6 +51,11 @@ MediaSourceTrackGStreamer::MediaSourceTrackGStreamer(TrackPrivateBaseGStreamer::
     , m_activeSink(m_innerSink)
 {
     ASSERT(isMainThread());
+
+    static std::once_flag debugRegisteredFlag;
+    std::call_once(debugRegisteredFlag, [] {
+        GST_DEBUG_CATEGORY_INIT(webkit_mse_track_debug, "webkitmsetrack", 0, "WebKit MSE Track");
+    });
 
     // Activate SmoothSwitchOnGOP:
     m_activeSink = SmoothSwitchOnGOP::create(sourceBuffer, m_innerSink);
