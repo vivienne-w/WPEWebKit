@@ -841,7 +841,7 @@ void LibWebRTCMediaEndpoint::OnStatsDelivered(const rtc::scoped_refptr<const web
             }
 #endif
 
-            if (logger().willLog(logChannel(), WTFLogLevel::Debug)) {
+            if (logger().willLog(logChannel(), WTFLogLevel::Debug, { })) {
                 // Stats are very verbose, let's only display them in inspector console in verbose mode.
                 logger().debug(LogWebRTC, Logger::LogSiteIdentifier("LibWebRTCMediaEndpoint"_s, "OnStatsDelivered"_s, logIdentifier()), statsLogger);
             } else
