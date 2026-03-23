@@ -353,6 +353,10 @@ WARN_UNUSED_RETURN GRefPtr<GstCaps> buildDMABufCaps();
 bool setGstElementGLContext(GstElement*, const char* contextType);
 #endif
 
+#if !RELEASE_LOG_DISABLED
+GstDebugLevel gstDebugLevelFromWTFLogLevel(WTFLogLevel);
+#endif
+
 } // namespace WebCore
 
 #ifndef GST_BUFFER_DTS_OR_PTS
