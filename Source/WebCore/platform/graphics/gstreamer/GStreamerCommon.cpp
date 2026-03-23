@@ -585,7 +585,7 @@ void unregisterPipeline(const GRefPtr<GstElement>& pipeline)
 
 void WebCoreLogObserver::didLogMessage(const WTFLogChannel& channel, WTFLogLevel level, Vector<JSONLogValue>&& values)
 {
-#ifndef GST_DISABLE_GST_DEBUG
+#if !defined(GST_DISABLE_GST_DEBUG) && !RELEASE_LOG_DISABLED
     if (!shouldEmitLogMessage(channel))
         return;
 
@@ -594,22 +594,7 @@ void WebCoreLogObserver::didLogMessage(const WTFLogChannel& channel, WTFLogLevel
         builder.append(value);
 
     auto logString = builder.toString();
-    GstDebugLevel gstDebugLevel;
-    switch (level) {
-    case WTFLogLevel::Error:
-        gstDebugLevel = GST_LEVEL_ERROR;
-        break;
-    case WTFLogLevel::Debug:
-        gstDebugLevel = GST_LEVEL_DEBUG;
-        break;
-    case WTFLogLevel::Always:
-    case WTFLogLevel::Info:
-        gstDebugLevel = GST_LEVEL_INFO;
-        break;
-    case WTFLogLevel::Warning:
-        gstDebugLevel = GST_LEVEL_WARNING;
-        break;
-    };
+    auto gstDebugLevel = gstDebugLevelFromWTFLogLevel(level);
     gst_debug_log(debugCategory(), gstDebugLevel, __FILE__, __FUNCTION__, __LINE__, nullptr, "%s", logString.utf8().data());
 #else
     UNUSED_PARAM(channel);
@@ -1900,6 +1885,24 @@ bool setGstElementGLContext(GstElement* element, const char* contextType)
         gst_element_set_context(element, newContext->get());
     }
     return true;
+}
+#endif
+
+#if !RELEASE_LOG_DISABLED
+GstDebugLevel gstDebugLevelFromWTFLogLevel(WTFLogLevel level)
+{
+    switch (level) {
+    case WTFLogLevel::Error:
+        return GST_LEVEL_ERROR;
+    case WTFLogLevel::Debug:
+        return GST_LEVEL_DEBUG;
+    case WTFLogLevel::Always:
+    case WTFLogLevel::Info:
+        return GST_LEVEL_INFO;
+    case WTFLogLevel::Warning:
+        return GST_LEVEL_WARNING;
+    };
+    return GST_LEVEL_NONE;
 }
 #endif
 
