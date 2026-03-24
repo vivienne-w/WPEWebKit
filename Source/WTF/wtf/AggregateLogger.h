@@ -90,7 +90,7 @@ public:
 
     inline bool willLog(const WTFLogChannel& channel, WTFLogLevel level) const
     {
-        return allOf(m_loggers, [channel, level] (auto& logger) { return logger->willLog(channel, level); });
+        return allOf(m_loggers, [channel, level] (auto& logger) { return logger->willLog(channel, level, { }); });
     }
 
 private:
@@ -109,7 +109,7 @@ private:
 
         for (const auto& logger : m_loggers) {
             for (Observer& observer : logger->observers())
-                observer.didLogMessage(channel, level, { ConsoleLogValue<Argument>::toValue(arguments)... });
+                observer.didLogMessage(channel, level, { }, { ConsoleLogValue<Argument>::toValue(arguments)... });
         }
     }
 
