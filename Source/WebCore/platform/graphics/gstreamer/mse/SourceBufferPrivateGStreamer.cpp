@@ -103,7 +103,7 @@ SourceBufferPrivateGStreamer::~SourceBufferPrivateGStreamer()
 }
 
 #if !RELEASE_LOG_DISABLED && !defined(GST_DISABLE_GST_DEBUG)
-void SourceBufferPrivateGStreamer::handleLogMessage(const WTFLogChannel& channel, WTFLogLevel level, std::optional<WTFLogLocation> location, Vector<JSONLogValue>&& values)
+void SourceBufferPrivateGStreamer::handleLogMessage(const WTFLogChannel& channel, WTFLogLevel level, std::optional<WTFLogLocation> location, const Vector<JSONLogValue>& values)
 {
     auto name = StringView::fromLatin1(channel.name);
     if (name != "MediaSource"_s)
