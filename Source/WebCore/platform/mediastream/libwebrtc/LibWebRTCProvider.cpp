@@ -173,15 +173,15 @@ struct PeerConnectionFactoryAndThreads {
 
 static void doReleaseLogging(rtc::LoggingSeverity severity, const char* message)
 {
-#if RELEASE_LOG_DISABLED
+// #if RELEASE_LOG_DISABLED
     UNUSED_PARAM(severity);
     UNUSED_PARAM(message);
-#else
-    if (severity == rtc::LS_ERROR)
-        RELEASE_LOG_ERROR_FORWARDABLE(WebRTC, "LibWebRTC error: %" PUBLIC_LOG_STRING, message);
-    else
-        RELEASE_LOG_FORWARDABLE(WebRTC, "LibWebRTC message: %" PUBLIC_LOG_STRING, message);
-#endif
+// #else
+//     if (severity == rtc::LS_ERROR)
+//         RELEASE_LOG_ERROR_FORWARDABLE(WebRTC, "LibWebRTC error: %" PUBLIC_LOG_STRING, message);
+//     else
+//         RELEASE_LOG_FORWARDABLE(WebRTC, "LibWebRTC message: %" PUBLIC_LOG_STRING, message);
+// #endif
 }
 
 static rtc::LoggingSeverity computeLogLevel(WTFLogLevel level)
