@@ -125,7 +125,17 @@ void SmoothSwitchOnGOP::enqueueSample(Ref<MediaSample>&& sample)
             vacatingQueue.insert({ decodeKey, WTFMove(sample) });
             m_currentState = StateVacating { WTFMove(vacatingQueue) };
         } else if (!sample->isSync() && sample->decodeTime() > current->futureEnqueueDiscontinuityBoundary)  {
-            DEBUG_LOG(LOGIDENTIFIER, "Switch to collected GOP (expensive case), will need to use non-displaying copies for samples with presentation end <= ", m_highestDeliveredPresentationEndTime.toDouble());
+            if (true) {
+                DEBUG_LOG(LOGIDENTIFIER, "Switch to collected GOP (flushing case), will flush downstream sink");
+                // Note that upstream is unaware of this flush, so this is slightly different from SmoothSwitchOnGOP::flush().
+                // We must preserve the m_hasAllSamples flag and the new GOP frames we were withholding until now.
+                m_innerSink->flush();
+                m_hasDeliveredEndOfStream = false;
+                m_lastDeliveredDecodeKey = { MediaTime::invalidTime(), MediaTime::invalidTime() };
+                m_highestDeliveredPresentationEndTime = MediaTime::invalidTime();
+            } else {
+                DEBUG_LOG(LOGIDENTIFIER, "Switch to collected GOP (expensive case), will need to use non-displaying copies for samples with presentation end <= ", m_highestDeliveredPresentationEndTime.toDouble());
+            }
             m_currentState = StateVacating { WTFMove(current->newGop) };
         }
     }
